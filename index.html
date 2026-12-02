@@ -169,7 +169,7 @@
 
                     <!-- High-Impact Pitch -->
                     <p class="text-gray-300 text-base sm:text-lg leading-relaxed" data-i18n="hero.pitch">
-                        Estudiante avanzado de Programación en la <strong class="text-white">UTN Mar del Plata</strong>. Con sólida base en <span class="text-gray-200 font-medium">C</span>, desarrollo aplicaciones web completas con <span class="text-sky-400 font-medium">Java + Spring Boot</span>, <span class="text-sky-400 font-medium">MySQL</span> y <span class="text-sky-400 font-medium">Angular (TypeScript/JS)</span>. Experiencia liderando el equipo de mi tesis en <span class="text-emerald-400 font-medium">Logística de Camiones</span> e <strong class="text-white">inglés conversacional fluido</strong>.
+                        Estudiante avanzado de Programación en la <strong class="text-white">UTN Mar del Plata</strong>, a solo 3 finales de recibirme. Con sólida base en <span class="text-gray-200 font-medium">C</span>, desarrollo aplicaciones web completas con <span class="text-sky-400 font-medium">Java + Spring Boot</span>, <span class="text-sky-400 font-medium">MySQL</span> y <span class="text-sky-400 font-medium">Angular (TypeScript/JS)</span>. Experiencia liderando el equipo de mi tesis en <span class="text-emerald-400 font-medium">Logística de Camiones</span> e <strong class="text-white">inglés conversacional fluido</strong>.
                     </p>
 
                     <!-- Action Buttons -->
@@ -188,12 +188,12 @@
                             <span>GitHub (@arianfer)</span>
                         </a>
 
-                        <button type="button" id="btn-download-cv" class="px-5 py-3 rounded-xl bg-transparent hover:bg-gray-800/70 border border-gray-700 text-gray-200 hover:text-white font-semibold text-sm transition-all inline-flex items-center gap-2 cursor-pointer">
+                        <a id="btn-download-cv" href="CV_Arian_Shaffer_ES.pdf" download="CV_Arian_Shaffer_ES.pdf" class="px-5 py-3 rounded-xl bg-transparent hover:bg-gray-800/70 border border-gray-700 text-gray-200 hover:text-white font-semibold text-sm transition-all inline-flex items-center gap-2 cursor-pointer">
                             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
-                            <span data-i18n="hero.ctaCv">Descargar Resumen CV</span>
-                        </button>
+                            <span data-i18n="hero.ctaCv">Descargar CV</span>
+                        </a>
                     </div>
                 </div>
 
@@ -431,22 +431,22 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="input-name" class="block text-xs font-mono uppercase tracking-wider text-gray-300 mb-2" data-i18n="contact.nameLabel">Nombre</label>
-                                <input type="text" id="input-name" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors" data-i18n-placeholder="contact.namePlaceholder" placeholder="Tu nombre o empresa">
+                                <input type="text" id="input-name" name="name" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors" data-i18n-placeholder="contact.namePlaceholder" placeholder="Tu nombre o empresa">
                             </div>
                             <div>
                                 <label for="input-email" class="block text-xs font-mono uppercase tracking-wider text-gray-300 mb-2" data-i18n="contact.emailLabel">Correo Electrónico</label>
-                                <input type="email" id="input-email" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors" data-i18n-placeholder="contact.emailPlaceholder" placeholder="nombre@empresa.com">
+                                <input type="email" id="input-email" name="email" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors" data-i18n-placeholder="contact.emailPlaceholder" placeholder="nombre@empresa.com">
                             </div>
                         </div>
 
                         <div>
                             <label for="input-message" class="block text-xs font-mono uppercase tracking-wider text-gray-300 mb-2" data-i18n="contact.messageLabel">Mensaje</label>
-                            <textarea id="input-message" rows="4" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors resize-none" data-i18n-placeholder="contact.messagePlaceholder" placeholder="Hola Arian, nos interesa conversar sobre una posición Full Stack..."></textarea>
+                            <textarea id="input-message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors resize-none" data-i18n-placeholder="contact.messagePlaceholder" placeholder="Hola Arian, nos interesa conversar sobre una posición Full Stack..."></textarea>
                         </div>
 
                         <div id="form-feedback" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
 
-                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-500 hover:from-sky-300 hover:to-emerald-400 text-obsidian font-bold text-sm transition-all shadow-lg shadow-sky-400/15 cursor-pointer" data-i18n="contact.submitBtn">
+                        <button type="submit" id="btn-submit-form" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-500 hover:from-sky-300 hover:to-emerald-400 text-obsidian font-bold text-sm transition-all shadow-lg shadow-sky-400/15 cursor-pointer" data-i18n="contact.submitBtn">
                             Enviar Mensaje
                         </button>
                     </form>
@@ -551,7 +551,7 @@
                     "hero.role": "Full Stack Developer • Java • Spring Boot • Angular • MySQL",
                     "hero.pitch": "Estudiante avanzado de Programación en la <strong class=\"text-white\">UTN Mar del Plata</strong>, a solo 3 finales de recibirme. Con sólida base en <span class=\"text-gray-200 font-medium\">C</span>, desarrollo aplicaciones web completas con <span class=\"text-sky-400 font-medium\">Java + Spring Boot</span>, <span class=\"text-sky-400 font-medium\">MySQL</span> y <span class=\"text-sky-400 font-medium\">Angular (TypeScript/JS)</span>. Experiencia liderando el equipo de mi tesis en <span class=\"text-emerald-400 font-medium\">Logística de Camiones</span> e <strong class=\"text-white\">inglés conversacional fluido</strong>.",
                     "hero.ctaProjects": "Ver Proyectos",
-                    "hero.ctaCv": "Descargar Resumen CV",
+                    "hero.ctaCv": "Descargar CV",
                     "hero.copySnippet": "Copiar",
                     "about.eyebrow": "01 // Perfil Profesional",
                     "about.title": "Formación Full Stack & Fortalezas Clave",
@@ -585,7 +585,9 @@
                     "contact.messageLabel": "Mensaje",
                     "contact.messagePlaceholder": "Hola Arian, nos interesa conversar sobre una posición Full Stack...",
                     "contact.submitBtn": "Enviar Mensaje",
+                    "contact.sendingBtn": "Enviando...",
                     "contact.errorValidation": "Por favor completa todos los campos con un correo electrónico válido.",
+                    "contact.errorSend": "No se pudo enviar el mensaje en este momento. Intenta de nuevo o escríbeme por correo.",
                     "contact.successMessage": "¡Mensaje enviado con éxito! Gracias por contactarte, te responderé a la brevedad.",
                     "footer.tagline": "UTN MDP • Full Stack Developer",
                     "footer.switchLang": "Switch to English (EN)",
@@ -597,7 +599,7 @@
                     "modal.githubBtn": "Código en GitHub",
                     "toast.copiedEmail": "Email copiado al portapapeles",
                     "toast.copiedCode": "Perfil copiado al portapapeles",
-                    "toast.downloadedCv": "Descargando resumen de CV en Español..."
+                    "toast.downloadedCv": "Descargando CV en Español (PDF)..."
                 },
                 en: {
                     "nav.about": "About",
@@ -608,7 +610,7 @@
                     "hero.role": "Full Stack Developer • Java • Spring Boot • Angular • MySQL",
                     "hero.pitch": "Senior Programming student at <strong class=\"text-white\">UTN Mar del Plata</strong>, only 3 final exams away from graduating. Grounded in <span class=\"text-gray-200 font-medium\">C</span>, I build end-to-end web applications with <span class=\"text-sky-400 font-medium\">Java + Spring Boot</span>, <span class=\"text-sky-400 font-medium\">MySQL</span>, and <span class=\"text-sky-400 font-medium\">Angular (TypeScript/JS)</span>. Experienced Tech Lead on my <span class=\"text-emerald-400 font-medium\">Truck Logistics</span> capstone thesis with <strong class=\"text-white\">fluent conversational English</strong>.",
                     "hero.ctaProjects": "View Projects",
-                    "hero.ctaCv": "Download CV Summary",
+                    "hero.ctaCv": "Download CV",
                     "hero.copySnippet": "Copy",
                     "about.eyebrow": "01 // Professional Profile",
                     "about.title": "Full Stack Training & Core Strengths",
@@ -642,7 +644,9 @@
                     "contact.messageLabel": "Message",
                     "contact.messagePlaceholder": "Hi Arian, we would like to discuss a Full Stack opportunity...",
                     "contact.submitBtn": "Send Message",
+                    "contact.sendingBtn": "Sending...",
                     "contact.errorValidation": "Please fill out all fields with a valid email address.",
+                    "contact.errorSend": "Could not send your message right now. Please try again or email me directly.",
                     "contact.successMessage": "Message sent successfully! Thank you for reaching out, I will get back to you soon.",
                     "footer.tagline": "UTN MDP • Full Stack Developer",
                     "footer.switchLang": "Cambiar a Español (ES)",
@@ -654,11 +658,11 @@
                     "modal.githubBtn": "GitHub Code",
                     "toast.copiedEmail": "Email copied to clipboard",
                     "toast.copiedCode": "Profile snippet copied to clipboard",
-                    "toast.downloadedCv": "Downloading English CV summary..."
+                    "toast.downloadedCv": "Downloading English CV (PDF)..."
                 }
             };
 
-            // 2. DATA-DRIVEN PROJECTS ARRAY (Balanced Full Stack & C Foundations)
+            // 2. DATA-DRIVEN PROJECTS ARRAY
             const PROJECTS = [
                 {
                     id: "truck-logistics",
@@ -780,6 +784,15 @@
                 }
             }
 
+            function syncCvDownloadLink() {
+                const cvBtn = document.getElementById('btn-download-cv');
+                if (!cvBtn) return;
+                const isEn = currentLang === 'en';
+                const fileName = isEn ? 'CV_Arian_Shaffer_EN.pdf' : 'CV_Arian_Shaffer_ES.pdf';
+                cvBtn.setAttribute('href', fileName);
+                cvBtn.setAttribute('download', fileName);
+            }
+
             // 4. RENDERING FUNCTIONS
             function renderProjects() {
                 const grid = document.getElementById('projects-grid');
@@ -855,6 +868,9 @@
                     }
                 });
 
+                // Sync CV PDF link with active language
+                syncCvDownloadLink();
+
                 // Re-render dynamic project cards
                 renderProjects();
 
@@ -907,7 +923,7 @@
                 document.body.style.overflow = '';
             }
 
-            // 6. UTILITIES (Clipboard, Toast, CV Download)
+            // 6. UTILITIES (Clipboard & Toast)
             function showToast(message) {
                 const toast = document.getElementById('toast-notification');
                 const toastText = document.getElementById('toast-text');
@@ -939,70 +955,10 @@
                 document.body.removeChild(temp);
             }
 
-            function downloadCvSummary() {
-                const isEs = currentLang === 'es';
-                const content = isEs
-                    ? [
-                        "ARIAN SHAFFER — FULL STACK DEVELOPER",
-                        "==========================================================",
-                        "GitHub: https://github.com/arianfer (@arianfer)",
-                        "Ubicacion: Mar del Plata, Buenos Aires, Argentina",
-                        "Educacion: Tecnicatura Universitaria en Programacion — UTN Mar del Plata (A 3 finales de recibirse)",
-                        "Liderazgo: Tech Lead / Lider de Tesis — Sistema Integral de Logistica de Camiones",
-                        "Idiomas: Espanol (Nativo) | Ingles (Fluido: Lectura, Escucha y Conversacion)",
-                        "",
-                        "STACK TECNOLOGICO:",
-                        "- Backend Core (Mayor afinidad): Java 17+, Spring Boot, Spring Data JPA / Hibernate, Spring Security / JWT, APIs REST, DTOs, MySQL",
-                        "- Frontend: Angular, TypeScript, JavaScript (ES6+), HTML5, CSS3, RxJS, Reactive Forms",
-                        "- Fundamentos & Herramientas: Lenguaje C (punteros, memoria dinamica, estructuras de datos), Git, GitHub, Postman, Metodologias Agiles",
-                        "",
-                        "PROYECTOS DESTACADOS:",
-                        "1. Sistema Integral de Logistica de Camiones (Tesis UTN - Lider Tecnico): Java, Spring Boot, Angular, TypeScript, MySQL, JWT.",
-                        "2. Gestion de Inventario & E-Commerce Full Stack: Angular, TypeScript, Java, Spring Boot, MySQL, HTML5/CSS3.",
-                        "3. Estructuras de Datos & Gestion de Memoria en C: Listas enlazadas, arboles binarios, punteros y archivos binarios."
-                    ].join("\n")
-                    : [
-                        "ARIAN SHAFFER — FULL STACK DEVELOPER",
-                        "==========================================================",
-                        "GitHub: https://github.com/arianfer (@arianfer)",
-                        "Location: Mar del Plata, Buenos Aires, Argentina",
-                        "Education: University Degree in Programming — UTN Mar del Plata (3 final exams left to graduate)",
-                        "Leadership: Tech Lead — Truck Logistics & Fleet Management Capstone Thesis",
-                        "Languages: Spanish (Native) | English (Fluent: Reading, Listening & Speaking)",
-                        "",
-                        "TECH STACK:",
-                        "- Backend Core (Highest comfort): Java 17+, Spring Boot, Spring Data JPA / Hibernate, Spring Security / JWT, REST APIs, DTOs, MySQL",
-                        "- Frontend: Angular, TypeScript, JavaScript (ES6+), HTML5, CSS3, RxJS, Reactive Forms",
-                        "- Foundations & Tools: C Language (pointers, dynamic memory, data structures), Git, GitHub, Postman, Agile Methodologies",
-                        "",
-                        "FEATURED PROJECTS:",
-                        "1. Truck Logistics & Fleet Management System (UTN Thesis - Tech Lead): Java, Spring Boot, Angular, TypeScript, MySQL, JWT.",
-                        "2. Full Stack Inventory & E-Commerce Platform: Angular, TypeScript, Java, Spring Boot, MySQL, HTML5/CSS3.",
-                        "3. Data Structures & Memory Management in C: Linked lists, binary search trees, pointers, and binary file persistence."
-                    ].join("\n");
-
-                try {
-                    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = url;
-                    link.download = isEs ? 'CV_Arian_Shaffer_FullStack.txt' : 'Resume_Arian_Shaffer_FullStack.txt';
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    URL.revokeObjectURL(url);
-                    showToast(I18N[currentLang]["toast.downloadedCv"]);
-                } catch (e) {
-                    copyToClipboard(content, I18N[currentLang]["toast.copiedCode"]);
-                }
-            }
-
             // 7. SAFE INITIALIZATION ON DOMContentLoaded
             document.addEventListener('DOMContentLoaded', function () {
-                // Initialize language from localStorage or default 'es'
                 applyLanguage(getSavedLanguage());
 
-                // Language switcher buttons
                 const btnEs = document.getElementById('btn-lang-es');
                 const btnEn = document.getElementById('btn-lang-en');
                 const btnFooterLang = document.getElementById('btn-footer-lang');
@@ -1048,10 +1004,12 @@
                     });
                 });
 
-                // Download CV Summary button
+                // CV Download Toast feedback
                 const btnDownloadCv = document.getElementById('btn-download-cv');
                 if (btnDownloadCv) {
-                    btnDownloadCv.addEventListener('click', downloadCvSummary);
+                    btnDownloadCv.addEventListener('click', function () {
+                        showToast(I18N[currentLang]["toast.downloadedCv"]);
+                    });
                 }
 
                 // Copy Code Snippet button
@@ -1087,7 +1045,7 @@
                     });
                 }
 
-                // Modal close listeners (X button, Cancel button, Backdrop click, Escape key)
+                // Modal close listeners
                 const modal = document.getElementById('architecture-modal');
                 const btnCloseModal = document.getElementById('btn-close-modal');
                 const btnModalCancel = document.getElementById('btn-modal-cancel');
@@ -1109,9 +1067,11 @@
                     }
                 });
 
-                // Interactive Contact Form validation & feedback
+                // Real Email Sending via FormSubmit AJAX
                 const contactForm = document.getElementById('contact-form');
                 const formFeedback = document.getElementById('form-feedback');
+                const submitBtn = document.getElementById('btn-submit-form');
+                const emailTextEl = document.getElementById('contact-email-text');
 
                 if (contactForm && formFeedback) {
                     contactForm.addEventListener('submit', function (event) {
@@ -1120,6 +1080,7 @@
                         const emailVal = document.getElementById('input-email').value.trim();
                         const msgVal = document.getElementById('input-message').value.trim();
                         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+                        const recipientEmail = emailTextEl ? emailTextEl.textContent.trim() : 'arian.shaffer.dev@gmail.com';
 
                         formFeedback.classList.remove('hidden', 'bg-rose-500/15', 'border', 'border-rose-500/30', 'text-rose-300', 'bg-emerald-500/15', 'border-emerald-500/30', 'text-emerald-300');
 
@@ -1129,9 +1090,43 @@
                             return;
                         }
 
-                        formFeedback.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300');
-                        formFeedback.textContent = I18N[currentLang]["contact.successMessage"];
-                        contactForm.reset();
+                        if (submitBtn) {
+                            submitBtn.disabled = true;
+                            submitBtn.textContent = I18N[currentLang]["contact.sendingBtn"];
+                        }
+
+                        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(recipientEmail), {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: nameVal,
+                                email: emailVal,
+                                message: msgVal,
+                                _subject: 'Nuevo mensaje desde Portfolio — Arian Shaffer'
+                            })
+                        })
+                        .then(function (response) {
+                            if (!response.ok) throw new Error('Network response was not ok');
+                            return response.json();
+                        })
+                        .then(function () {
+                            formFeedback.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300');
+                            formFeedback.textContent = I18N[currentLang]["contact.successMessage"];
+                            contactForm.reset();
+                        })
+                        .catch(function () {
+                            formFeedback.classList.add('bg-rose-500/15', 'border', 'border-rose-500/30', 'text-rose-300');
+                            formFeedback.textContent = I18N[currentLang]["contact.errorSend"];
+                        })
+                        .finally(function () {
+                            if (submitBtn) {
+                                submitBtn.disabled = false;
+                                submitBtn.textContent = I18N[currentLang]["contact.submitBtn"];
+                            }
+                        });
                     });
                 }
             });
