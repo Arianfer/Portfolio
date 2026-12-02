@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arian Shaffer | Full Stack Developer</title>
+    <meta name="description" content="Portfolio profesional de Arian Shaffer - Desarrollador Full Stack (Java, Spring Boot, Angular, TypeScript, MySQL, C) y estudiante avanzado de Programación en UTN Mar del Plata.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0B0F19',
+                        surface: '#111827',
+                        borderSubtle: '#1F2937',
+                        electricCyan: '#38BDF8',
+                        electricEmerald: '#10B981',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+        .glass-header {
+            background: rgba(11, 15, 25, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid #1F2937;
+        }
+        .card-surface {
+            background-color: #111827;
+            border: 1px solid #1F2937;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-surface:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 12px 32px -12px rgba(56, 189, 248, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #38BDF8 0%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Subtle Ambient Background Glows -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- STICKY TOP NAVBAR -->
+    <header class="sticky top-0 z-40 w-full glass-header">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Brand Logo / Monogram -->
+                <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-400 to-emerald-500 flex items-center justify-center text-obsidian font-mono font-extrabold text-sm shadow-md group-hover:scale-105 transition-transform">
+                        AS
+                    </div>
+                    <span class="font-mono font-bold text-sm sm:text-base tracking-tight text-white">
+                        AS <span class="text-sky-400">//</span> Arian Shaffer
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8" aria-label="Navegación principal">
+                    <a href="#about" class="text-sm font-medium text-gray-300 hover:text-sky-400 transition-colors" data-i18n="nav.about">Sobre mí</a>
+                    <a href="#stack" class="text-sm font-medium text-gray-300 hover:text-sky-400 transition-colors" data-i18n="nav.stack">Tecnologías</a>
+                    <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-sky-400 transition-colors" data-i18n="nav.projects">Proyectos</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-sky-400 transition-colors" data-i18n="nav.contact">Contacto</a>
+                </nav>
+
+                <!-- Right Controls: Language Switcher Pill & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <!-- Tactile Language Switcher Pill -->
+                    <div role="group" aria-label="Selector de idioma / Language switcher" class="inline-flex items-center bg-gray-900 border border-gray-700 rounded-full p-1 shadow-inner">
+                        <button type="button" id="btn-lang-es" data-lang="es" class="px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-sky-400 text-obsidian shadow">
+                            ES
+                        </button>
+                        <button type="button" id="btn-lang-en" data-lang="en" class="px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer text-gray-400 hover:text-white">
+                            EN
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Hamburger Button -->
+                    <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800 border border-transparent hover:border-gray-700 transition-colors cursor-pointer">
+                        <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-b border-gray-800 px-4 pt-2 pb-5 space-y-1.5">
+            <a href="#about" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-gray-800 hover:text-sky-400 transition-colors" data-i18n="nav.about">Sobre mí</a>
+            <a href="#stack" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-gray-800 hover:text-sky-400 transition-colors" data-i18n="nav.stack">Tecnologías</a>
+            <a href="#projects" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-gray-800 hover:text-sky-400 transition-colors" data-i18n="nav.projects">Proyectos</a>
+            <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-gray-800 hover:text-sky-400 transition-colors" data-i18n="nav.contact">Contacto</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- HERO SECTION -->
+        <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Pitch & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-medium">
+                        <span class="relative flex h-2.5 w-2.5 shrink-0">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span data-i18n="hero.badge">Disponible para oportunidades IT • UTN Mar del Plata (3 finales para recibirme)</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <div class="space-y-2">
+                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white">
+                            Arian Shaffer
+                        </h1>
+                        <h2 class="text-lg sm:text-2xl font-mono font-bold text-gradient leading-snug" data-i18n="hero.role">
+                            Full Stack Developer • Java • Spring Boot • Angular • MySQL
+                        </h2>
+                    </div>
+
+                    <!-- High-Impact Pitch -->
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed" data-i18n="hero.pitch">
+                        Estudiante avanzado de Programación en la <strong class="text-white">UTN Mar del Plata</strong>. Con sólida base en <span class="text-gray-200 font-medium">C</span>, desarrollo aplicaciones web completas con <span class="text-sky-400 font-medium">Java + Spring Boot</span>, <span class="text-sky-400 font-medium">MySQL</span> y <span class="text-sky-400 font-medium">Angular (TypeScript/JS)</span>. Experiencia liderando el equipo de mi tesis en <span class="text-emerald-400 font-medium">Logística de Camiones</span> e <strong class="text-white">inglés conversacional fluido</strong>.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#projects" class="px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-obsidian font-bold text-sm transition-all shadow-lg shadow-sky-400/20 inline-flex items-center gap-2">
+                            <span data-i18n="hero.ctaProjects">Ver Proyectos</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+
+                        <a href="https://github.com/arianfer" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-surface hover:bg-gray-800 border border-gray-700 hover:border-gray-600 text-white font-semibold text-sm transition-all inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                            </svg>
+                            <span>GitHub (@arianfer)</span>
+                        </a>
+
+                        <button type="button" id="btn-download-cv" class="px-5 py-3 rounded-xl bg-transparent hover:bg-gray-800/70 border border-gray-700 text-gray-200 hover:text-white font-semibold text-sm transition-all inline-flex items-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            <span data-i18n="hero.ctaCv">Descargar Resumen CV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Terminal / Profile Object Card -->
+                <div class="lg:col-span-5">
+                    <div class="card-surface rounded-2xl overflow-hidden shadow-2xl">
+                        <!-- Window Bar -->
+                        <div class="px-4 py-3 bg-gray-900/90 border-b border-gray-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                            <span class="font-mono text-xs text-gray-400">arian.profile.ts</span>
+                            <button type="button" id="btn-copy-json" class="text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer" data-i18n="hero.copySnippet">
+                                Copiar
+                            </button>
+                        </div>
+                        <!-- Syntax-Highlighted Profile Object -->
+                        <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto bg-[#0D1322]">
+<pre id="profile-code-block" class="text-gray-300"><code><span class="text-sky-400">export const</span> <span class="text-emerald-400">developerProfile</span> = {
+  <span class="text-gray-400">name:</span> <span class="text-amber-300">"Arian Shaffer"</span>,
+  <span class="text-gray-400">github:</span> <span class="text-amber-300">"github.com/arianfer"</span>,
+  <span class="text-gray-400">role:</span> <span class="text-emerald-400">"Full Stack Developer"</span>,
+  <span class="text-gray-400">university:</span> <span class="text-amber-300">"UTN Mar del Plata (3 finals left)"</span>,
+  <span class="text-gray-400">leadership:</span> <span class="text-amber-300">"Tech Lead — Truck Logistics Thesis"</span>,
+  <span class="text-gray-400">stack:</span> {
+    <span class="text-gray-400">backend:</span> [<span class="text-emerald-300">"Java"</span>, <span class="text-emerald-300">"Spring Boot"</span>, <span class="text-amber-300">"MySQL"</span>],
+    <span class="text-gray-400">frontend:</span> [<span class="text-amber-300">"Angular"</span>, <span class="text-amber-300">"TypeScript"</span>, <span class="text-amber-300">"JS"</span>, <span class="text-amber-300">"HTML/CSS"</span>],
+    <span class="text-gray-400">foundations:</span> [<span class="text-amber-300">"C"</span>, <span class="text-amber-300">"OOP"</span>, <span class="text-amber-300">"Data Structures"</span>]
+  },
+  <span class="text-gray-400">english:</span> <span class="text-emerald-400">"Fluent (Read / Listen / Speak)"</span>
+};</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & CORE STRENGTHS SECTION -->
+        <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
+            <div class="max-w-2xl mb-10">
+                <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2" data-i18n="about.eyebrow">01 // Perfil Profesional</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="about.title">Formación Full Stack & Fortalezas Clave</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Full Stack & C Foundations -->
+                <article class="card-surface rounded-2xl p-6 space-y-4">
+                    <div class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white" data-i18n="about.c1Title">Desarrollo Full Stack & Bases en C</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed" data-i18n="about.c1Desc">
+                        Formación integral en la UTN Mar del Plata: comencé dominando punteros y estructuras de datos en C, lo que hoy potencia mi arquitectura backend con Java, Spring Boot y MySQL, y mi desarrollo de interfaces reactivas con Angular, TypeScript y JavaScript.
+                    </p>
+                </article>
+
+                <!-- Card 2: Technical Leadership -->
+                <article class="card-surface rounded-2xl p-6 space-y-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white" data-i18n="about.c2Title">Liderazgo Técnico en Tesis (UTN)</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed" data-i18n="about.c2Desc">
+                        A solo 3 finales de recibirme en la UTN Mar del Plata. Lideré el equipo de desarrollo en mi tesis de Logística de Camiones: diseñé la arquitectura Full Stack, el esquema relacional en MySQL y coordiné las integraciones del equipo en GitHub.
+                    </p>
+                </article>
+
+                <!-- Card 3: Bilingual Communication -->
+                <article class="card-surface rounded-2xl p-6 space-y-4">
+                    <div class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white" data-i18n="about.c3Title">Comunicación Bilingüe</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed" data-i18n="about.c3Desc">
+                        Dominio fluido del inglés: lectura ágil de documentación técnica, comprensión auditiva en reuniones y capacidad para mantener conversaciones profesionales con equipos globales.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- TECH STACK SECTION -->
+        <section id="stack" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
+            <div class="max-w-2xl mb-10">
+                <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2" data-i18n="stack.eyebrow">02 // Herramientas & Lenguajes</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="stack.title">Stack Tecnológico</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Category 1: Backend Core (Java & Spring Boot - Comfort Stack Card) -->
+                <div class="lg:col-span-5 card-surface rounded-2xl p-6 space-y-4 border-emerald-500/40 bg-gradient-to-b from-emerald-500/[0.06] to-surface">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-white" data-i18n="stack.backendTitle">Backend Core (Java & Spring Boot)</h3>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold" data-i18n="stack.coreBadge">Mayor Afinidad</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="stack.backendDesc">
+                        Es el ecosistema donde me siento más cómodo programando: arquitectura en capas (Controller-Service-Repository), DTOs, APIs RESTful y persistencia relacional.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300">Java 17+</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300">Spring Boot</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-gray-200">Spring Data JPA / Hibernate</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-gray-200">Spring Security / JWT</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-gray-200">APIs REST & DTOs</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-sky-300">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Frontend -->
+                <div class="lg:col-span-4 card-surface rounded-2xl p-6 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white" data-i18n="stack.frontendTitle">Frontend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-rose-300">Angular</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-sky-300">TypeScript</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-amber-300">JavaScript (ES6+)</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-gray-200">HTML5 & CSS3</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-gray-200">RxJS & Reactive Forms</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Foundations & Tools -->
+                <div class="lg:col-span-3 card-surface rounded-2xl p-6 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white" data-i18n="stack.toolsTitle">Bases & Herramientas</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-gray-200">Lenguaje C</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-sky-300">Git & GitHub</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-gray-200">Postman</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-mono text-emerald-300" data-i18n="stack.agileBadge">Metodologías Ágiles / Tech Lead</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION (Data-Driven Rendering) -->
+        <section id="projects" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
+            <div class="max-w-2xl mb-10">
+                <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2" data-i18n="projects.eyebrow">03 // Desarrollo & Arquitectura</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="projects.title">Proyectos Destacados</h2>
+                <p class="text-sm sm:text-base text-gray-400 mt-2" data-i18n="projects.subtitle">
+                    Explora la arquitectura técnica, el modelado de datos y el código fuente de mis desarrollos principales.
+                </p>
+            </div>
+
+            <!-- Container populated cleanly via JavaScript -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- CONTACT & FOOTER SECTION -->
+        <section id="contact" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Left Column: Direct Channels -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2" data-i18n="contact.eyebrow">04 // Conectemos</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="contact.title">Contacto</h2>
+                        <p class="text-sm text-gray-300 mt-3 leading-relaxed" data-i18n="contact.subtitle">
+                            ¿Buscas un desarrollador Full Stack comprometido, con liderazgo técnico y comunicación fluida en español e inglés? Escríbeme o revisa mi código en GitHub.
+                        </p>
+                    </div>
+
+                    <div class="card-surface rounded-2xl p-6 space-y-4">
+                        <!-- GitHub Direct Link -->
+                        <a href="https://github.com/arianfer" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-sky-400/40 transition-all group">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-white group-hover:text-sky-400 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                                </svg>
+                                <div>
+                                    <p class="text-xs text-gray-400 font-mono">GitHub</p>
+                                    <p class="text-sm font-semibold text-white">github.com/arianfer</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono text-sky-400">↗</span>
+                        </a>
+
+                        <!-- LinkedIn Placeholder Link -->
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-sky-400/40 transition-all group">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                </svg>
+                                <div>
+                                    <p class="text-xs text-gray-400 font-mono">LinkedIn</p>
+                                    <p class="text-sm font-semibold text-white">Arian Shaffer (Mar del Plata)</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono text-sky-400">↗</span>
+                        </a>
+
+                        <!-- Copy Email Button -->
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-gray-900 border border-gray-800">
+                            <div class="overflow-hidden pr-2">
+                                <p class="text-xs text-gray-400 font-mono">Email</p>
+                                <p id="contact-email-text" class="text-sm font-semibold text-white truncate">arian.shaffer.dev@gmail.com</p>
+                            </div>
+                            <button type="button" id="btn-copy-email" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs font-mono font-semibold text-emerald-400 transition-colors shrink-0 cursor-pointer" data-i18n="contact.copyBtn">
+                                Copiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" novalidate class="card-surface rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="input-name" class="block text-xs font-mono uppercase tracking-wider text-gray-300 mb-2" data-i18n="contact.nameLabel">Nombre</label>
+                                <input type="text" id="input-name" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors" data-i18n-placeholder="contact.namePlaceholder" placeholder="Tu nombre o empresa">
+                            </div>
+                            <div>
+                                <label for="input-email" class="block text-xs font-mono uppercase tracking-wider text-gray-300 mb-2" data-i18n="contact.emailLabel">Correo Electrónico</label>
+                                <input type="email" id="input-email" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors" data-i18n-placeholder="contact.emailPlaceholder" placeholder="nombre@empresa.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="input-message" class="block text-xs font-mono uppercase tracking-wider text-gray-300 mb-2" data-i18n="contact.messageLabel">Mensaje</label>
+                            <textarea id="input-message" rows="4" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors resize-none" data-i18n-placeholder="contact.messagePlaceholder" placeholder="Hola Arian, nos interesa conversar sobre una posición Full Stack..."></textarea>
+                        </div>
+
+                        <div id="form-feedback" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-500 hover:from-sky-300 hover:to-emerald-400 text-obsidian font-bold text-sm transition-all shadow-lg shadow-sky-400/15 cursor-pointer" data-i18n="contact.submitBtn">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800 bg-obsidian py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <p>© 2026 <span class="text-white font-semibold">Arian Shaffer</span> • <a href="https://github.com/arianfer" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">@arianfer</a> • Mar del Plata, Argentina</p>
+            <div class="flex items-center gap-4">
+                <span data-i18n="footer.tagline">UTN MDP • Full Stack Developer</span>
+                <button type="button" id="btn-footer-lang" class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-700 text-sky-400 font-mono font-bold hover:border-sky-400 transition-colors cursor-pointer" data-i18n="footer.switchLang">
+                    Switch to English (EN)
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ARCHITECTURE MODAL -->
+    <div id="architecture-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div id="modal-dialog-box" class="bg-surface border border-gray-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-gray-900 border-b border-gray-800 flex items-center justify-between">
+                <span id="modal-badge" class="px-2.5 py-1 rounded-md bg-sky-400/15 text-sky-400 font-mono text-xs font-bold">Badge</span>
+                <button type="button" id="btn-close-modal" aria-label="Cerrar modal" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6 max-h-[78vh] overflow-y-auto">
+                <div>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white">Project Title</h3>
+                    <p id="modal-problem" class="text-sm text-gray-300 mt-2 leading-relaxed">Problem description</p>
+                </div>
+
+                <!-- Technical Architecture Breakdown -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-xl bg-gray-900 border border-gray-800">
+                        <p class="font-mono text-[11px] uppercase tracking-wider text-sky-400 font-bold mb-1" data-i18n="modal.archFrontend">Frontend</p>
+                        <p id="modal-arch-fe" class="text-xs text-gray-300 leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-gray-900 border border-gray-800">
+                        <p class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-bold mb-1" data-i18n="modal.archBackend">Backend</p>
+                        <p id="modal-arch-be" class="text-xs text-gray-300 leading-relaxed"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-gray-900 border border-gray-800">
+                        <p class="font-mono text-[11px] uppercase tracking-wider text-amber-400 font-bold mb-1" data-i18n="modal.archDatabase">Base de Datos</p>
+                        <p id="modal-arch-db" class="text-xs text-gray-300 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Key Responsibilities -->
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-gray-400 font-bold mb-2.5" data-i18n="modal.responsibilitiesTitle">Responsabilidades e Implementación Clave</h4>
+                    <ul id="modal-responsibilities" class="space-y-2 text-sm text-gray-300 list-disc list-inside"></ul>
+                </div>
+
+                <!-- Tech Stack Tags -->
+                <div id="modal-tags" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-gray-900/90 border-t border-gray-800 flex items-center justify-end gap-3">
+                <button type="button" id="btn-modal-cancel" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-sm font-semibold text-gray-200 transition-colors cursor-pointer" data-i18n="modal.closeBtn">
+                    Cerrar
+                </button>
+                <a href="https://github.com/arianfer" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-obsidian text-sm font-bold inline-flex items-center gap-2 transition-colors">
+                    <span data-i18n="modal.githubBtn">Código en GitHub</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-gray-900 border border-emerald-500/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-text">Mensaje</span>
+        </div>
+    </div>
+
+    <!-- ENCAPSULATED APPLICATION LOGIC (IIFE) -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. STRUCTURED BILINGUAL DICTIONARY (ES / EN)
+            const I18N = {
+                es: {
+                    "nav.about": "Sobre mí",
+                    "nav.stack": "Tecnologías",
+                    "nav.projects": "Proyectos",
+                    "nav.contact": "Contacto",
+                    "hero.badge": "Disponible para oportunidades IT • UTN Mar del Plata (3 finales para recibirme)",
+                    "hero.role": "Full Stack Developer • Java • Spring Boot • Angular • MySQL",
+                    "hero.pitch": "Estudiante avanzado de Programación en la <strong class=\"text-white\">UTN Mar del Plata</strong>, a solo 3 finales de recibirme. Con sólida base en <span class=\"text-gray-200 font-medium\">C</span>, desarrollo aplicaciones web completas con <span class=\"text-sky-400 font-medium\">Java + Spring Boot</span>, <span class=\"text-sky-400 font-medium\">MySQL</span> y <span class=\"text-sky-400 font-medium\">Angular (TypeScript/JS)</span>. Experiencia liderando el equipo de mi tesis en <span class=\"text-emerald-400 font-medium\">Logística de Camiones</span> e <strong class=\"text-white\">inglés conversacional fluido</strong>.",
+                    "hero.ctaProjects": "Ver Proyectos",
+                    "hero.ctaCv": "Descargar Resumen CV",
+                    "hero.copySnippet": "Copiar",
+                    "about.eyebrow": "01 // Perfil Profesional",
+                    "about.title": "Formación Full Stack & Fortalezas Clave",
+                    "about.c1Title": "Desarrollo Full Stack & Bases en C",
+                    "about.c1Desc": "Formación integral en la UTN Mar del Plata: comencé dominando punteros y estructuras de datos en C, lo que hoy potencia mi arquitectura backend con Java, Spring Boot y MySQL, y mi desarrollo de interfaces reactivas con Angular, TypeScript y JavaScript.",
+                    "about.c2Title": "Liderazgo Técnico en Tesis (UTN)",
+                    "about.c2Desc": "A solo 3 finales de recibirme en la UTN Mar del Plata. Lideré el equipo de desarrollo en mi tesis de Logística de Camiones: diseñé la arquitectura Full Stack, el esquema relacional en MySQL y coordiné las integraciones del equipo en GitHub.",
+                    "about.c3Title": "Comunicación Bilingüe",
+                    "about.c3Desc": "Dominio fluido del inglés: lectura ágil de documentación técnica, comprensión auditiva en reuniones y capacidad para mantener conversaciones profesionales con equipos globales.",
+                    "stack.eyebrow": "02 // Herramientas & Lenguajes",
+                    "stack.title": "Stack Tecnológico",
+                    "stack.backendTitle": "Backend Core (Java & Spring Boot)",
+                    "stack.coreBadge": "Mayor Afinidad",
+                    "stack.backendDesc": "Es el ecosistema donde me siento más cómodo programando: arquitectura en capas (Controller-Service-Repository), DTOs, APIs RESTful y persistencia relacional.",
+                    "stack.frontendTitle": "Frontend",
+                    "stack.toolsTitle": "Bases & Herramientas",
+                    "stack.agileBadge": "Metodologías Ágiles / Tech Lead",
+                    "projects.eyebrow": "03 // Desarrollo & Arquitectura",
+                    "projects.title": "Proyectos Destacados",
+                    "projects.subtitle": "Explora la arquitectura técnica, el modelado de datos y el código fuente de mis desarrollos principales.",
+                    "projects.btnArch": "Ver Arquitectura",
+                    "projects.btnGithub": "Código en GitHub",
+                    "contact.eyebrow": "04 // Conectemos",
+                    "contact.title": "Contacto",
+                    "contact.subtitle": "¿Buscas un desarrollador Full Stack comprometido, con liderazgo técnico y comunicación fluida en español e inglés? Escríbeme o revisa mi código en GitHub.",
+                    "contact.copyBtn": "Copiar",
+                    "contact.nameLabel": "Nombre",
+                    "contact.namePlaceholder": "Tu nombre o empresa",
+                    "contact.emailLabel": "Correo Electrónico",
+                    "contact.emailPlaceholder": "nombre@empresa.com",
+                    "contact.messageLabel": "Mensaje",
+                    "contact.messagePlaceholder": "Hola Arian, nos interesa conversar sobre una posición Full Stack...",
+                    "contact.submitBtn": "Enviar Mensaje",
+                    "contact.errorValidation": "Por favor completa todos los campos con un correo electrónico válido.",
+                    "contact.successMessage": "¡Mensaje enviado con éxito! Gracias por contactarte, te responderé a la brevedad.",
+                    "footer.tagline": "UTN MDP • Full Stack Developer",
+                    "footer.switchLang": "Switch to English (EN)",
+                    "modal.archFrontend": "Frontend",
+                    "modal.archBackend": "Backend",
+                    "modal.archDatabase": "Base de Datos",
+                    "modal.responsibilitiesTitle": "Responsabilidades e Implementación Clave",
+                    "modal.closeBtn": "Cerrar",
+                    "modal.githubBtn": "Código en GitHub",
+                    "toast.copiedEmail": "Email copiado al portapapeles",
+                    "toast.copiedCode": "Perfil copiado al portapapeles",
+                    "toast.downloadedCv": "Descargando resumen de CV en Español..."
+                },
+                en: {
+                    "nav.about": "About",
+                    "nav.stack": "Tech Stack",
+                    "nav.projects": "Projects",
+                    "nav.contact": "Contact",
+                    "hero.badge": "Open to IT Opportunities • UTN Mar del Plata (3 finals left to graduate)",
+                    "hero.role": "Full Stack Developer • Java • Spring Boot • Angular • MySQL",
+                    "hero.pitch": "Senior Programming student at <strong class=\"text-white\">UTN Mar del Plata</strong>, only 3 final exams away from graduating. Grounded in <span class=\"text-gray-200 font-medium\">C</span>, I build end-to-end web applications with <span class=\"text-sky-400 font-medium\">Java + Spring Boot</span>, <span class=\"text-sky-400 font-medium\">MySQL</span>, and <span class=\"text-sky-400 font-medium\">Angular (TypeScript/JS)</span>. Experienced Tech Lead on my <span class=\"text-emerald-400 font-medium\">Truck Logistics</span> capstone thesis with <strong class=\"text-white\">fluent conversational English</strong>.",
+                    "hero.ctaProjects": "View Projects",
+                    "hero.ctaCv": "Download CV Summary",
+                    "hero.copySnippet": "Copy",
+                    "about.eyebrow": "01 // Professional Profile",
+                    "about.title": "Full Stack Training & Core Strengths",
+                    "about.c1Title": "Full Stack Development & C Foundations",
+                    "about.c1Desc": "Comprehensive training at UTN Mar del Plata: started mastering pointers and data structures in C, which today strengthens my backend architecture with Java, Spring Boot & MySQL, as well as reactive UIs in Angular, TypeScript & JavaScript.",
+                    "about.c2Title": "Capstone Thesis Tech Lead (UTN)",
+                    "about.c2Desc": "Only 3 final exams left to graduate at UTN Mar del Plata. Led the engineering team on my Truck Logistics thesis: designed the Full Stack architecture, modeled the MySQL database, and coordinated team integrations on GitHub.",
+                    "about.c3Title": "Bilingual Communication",
+                    "about.c3Desc": "Fluent English proficiency: fast comprehension of technical documentation, active listening in meetings, and smooth professional communication with global teams.",
+                    "stack.eyebrow": "02 // Tools & Languages",
+                    "stack.title": "Tech Stack",
+                    "stack.backendTitle": "Backend Core (Java & Spring Boot)",
+                    "stack.coreBadge": "Highest Comfort",
+                    "stack.backendDesc": "The ecosystem where I feel most comfortable coding: layered architecture (Controller-Service-Repository), DTOs, RESTful APIs, and relational persistence.",
+                    "stack.frontendTitle": "Frontend",
+                    "stack.toolsTitle": "Foundations & Tools",
+                    "stack.agileBadge": "Agile Methodologies / Tech Lead",
+                    "projects.eyebrow": "03 // Engineering & Architecture",
+                    "projects.title": "Featured Projects",
+                    "projects.subtitle": "Explore the technical architecture, database modeling, and source code behind my main projects.",
+                    "projects.btnArch": "View Architecture",
+                    "projects.btnGithub": "GitHub Code",
+                    "contact.eyebrow": "04 // Let's Connect",
+                    "contact.title": "Contact",
+                    "contact.subtitle": "Looking for a committed Full Stack developer with technical leadership experience and fluent Spanish/English communication? Reach out or inspect my GitHub.",
+                    "contact.copyBtn": "Copy",
+                    "contact.nameLabel": "Name",
+                    "contact.namePlaceholder": "Your name or company",
+                    "contact.emailLabel": "Email Address",
+                    "contact.emailPlaceholder": "name@company.com",
+                    "contact.messageLabel": "Message",
+                    "contact.messagePlaceholder": "Hi Arian, we would like to discuss a Full Stack opportunity...",
+                    "contact.submitBtn": "Send Message",
+                    "contact.errorValidation": "Please fill out all fields with a valid email address.",
+                    "contact.successMessage": "Message sent successfully! Thank you for reaching out, I will get back to you soon.",
+                    "footer.tagline": "UTN MDP • Full Stack Developer",
+                    "footer.switchLang": "Cambiar a Español (ES)",
+                    "modal.archFrontend": "Frontend",
+                    "modal.archBackend": "Backend",
+                    "modal.archDatabase": "Database",
+                    "modal.responsibilitiesTitle": "Key Responsibilities & Implementation",
+                    "modal.closeBtn": "Close",
+                    "modal.githubBtn": "GitHub Code",
+                    "toast.copiedEmail": "Email copied to clipboard",
+                    "toast.copiedCode": "Profile snippet copied to clipboard",
+                    "toast.downloadedCv": "Downloading English CV summary..."
+                }
+            };
+
+            // 2. DATA-DRIVEN PROJECTS ARRAY (Balanced Full Stack & C Foundations)
+            const PROJECTS = [
+                {
+                    id: "truck-logistics",
+                    stack: ["Java", "Spring Boot", "Angular", "TypeScript", "MySQL", "JWT"],
+                    es: {
+                        badge: "Tesis UTN • Líder Técnico",
+                        title: "Sistema Integral de Logística de Camiones",
+                        shortDesc: "Plataforma Full Stack liderada en mi tesis universitaria para gestión de flotas, asignación de rutas, control de acceso por roles (Admin, Oficina, Choferes) y auditoría en MySQL.",
+                        problem: "Centralizar y automatizar la operación logística de transporte de cargas, reemplazando planillas manuales por una aplicación web segura con trazabilidad completa de viajes, camiones y choferes.",
+                        archFe: "SPA modular en Angular + TypeScript con Route Guards por rol, formularios reactivos e interceptores HTTP para envío de tokens JWT.",
+                        archBe: "API REST en Java + Spring Boot con arquitectura en capas (Controller, Service, Repository, DTOs), Spring Security y manejo global de excepciones.",
+                        archDb: "Esquema relacional normalizado en MySQL (flotas, choferes, rutas, cargas, clientes y logs de auditoría) con Spring Data JPA.",
+                        responsibilities: [
+                            "Liderazgo técnico del equipo de desarrollo: definición de la arquitectura Full Stack, revisión de Pull Requests en GitHub y coordinación de entregas.",
+                            "Implementación de reglas de negocio para asignación de rutas, disponibilidad de vehículos y registro automático de auditoría.",
+                            "Integración entre frontend Angular y backend Spring Boot con seguridad stateless JWT y permisos granulares por rol."
+                        ]
+                    },
+                    en: {
+                        badge: "UTN Thesis • Tech Lead",
+                        title: "Truck Logistics & Fleet Management System",
+                        shortDesc: "Full Stack capstone platform I led as Tech Lead for fleet operations, route assignment, role-based access control (Admin, Office, Drivers), and MySQL audit trails.",
+                        problem: "Centralizing and automating freight transport logistics, replacing manual spreadsheets with a secure web application ensuring end-to-end trip, truck, and driver traceability.",
+                        archFe: "Modular Angular + TypeScript SPA featuring role-based Route Guards, Reactive Forms, and HTTP Interceptors for JWT injection.",
+                        archBe: "Layered Java + Spring Boot REST API (Controller, Service, Repository, DTOs) with Spring Security and centralized exception handling.",
+                        archDb: "Normalized relational schema in MySQL (fleets, drivers, routes, shipments, clients, and audit logs) powered by Spring Data JPA.",
+                        responsibilities: [
+                            "Technical Team Lead: defined the Full Stack architecture, reviewed GitHub Pull Requests, and coordinated team milestones.",
+                            "Implemented business logic for route scheduling, fleet availability checks, and automated audit trail persistence.",
+                            "Connected the Angular frontend with the Spring Boot REST API using stateless JWT security and role-based permissions."
+                        ]
+                    }
+                },
+                {
+                    id: "ecommerce-inventory",
+                    stack: ["Angular", "TypeScript", "Java", "Spring Boot", "MySQL", "HTML5/CSS3"],
+                    es: {
+                        badge: "Full Stack Web",
+                        title: "Gestión de Inventario & E-Commerce Full Stack",
+                        shortDesc: "Aplicación web completa con catálogo dinámico, carrito reactivo en Angular y API REST transaccional en Java + Spring Boot conectada a MySQL para control de stock.",
+                        problem: "Garantizar consistencia transaccional en operaciones simultáneas de compra y reposición de inventario, ofreciendo una interfaz ágil con filtrado multicriterio en tiempo real.",
+                        archFe: "Angular + TypeScript con RxJS (BehaviorSubject) para estado reactivo del carrito, búsqueda multicriterio y formularios reactivos validados.",
+                        archBe: "Java + Spring Boot con @Transactional para integridad de órdenes, paginación dinámica con Spring Data JPA y mapeo con DTOs.",
+                        archDb: "Base de datos relacional en MySQL con índices optimizados, relaciones JPA (@OneToMany, @ManyToOne) y control de concurrencia.",
+                        responsibilities: [
+                            "Desarrollo de interfaz SPA responsiva en Angular con filtrado dinámico y experiencia fluida para gestión de órdenes.",
+                            "Construcción de endpoints RESTful en Spring Boot con soporte para paginación, ordenamiento y actualización atómica de stock.",
+                            "Modelado de entidades y consultas relacionales en MySQL asegurando integridad referencial."
+                        ]
+                    },
+                    en: {
+                        badge: "Full Stack Web",
+                        title: "Full Stack Inventory & E-Commerce Platform",
+                        shortDesc: "End-to-end web application featuring a dynamic catalog, reactive cart in Angular, and a transactional Java + Spring Boot REST API backed by MySQL.",
+                        problem: "Ensuring transactional consistency during concurrent checkout and restock operations while delivering a fast UI with real-time multi-criteria filtering.",
+                        archFe: "Angular + TypeScript utilizing RxJS (BehaviorSubject) for reactive cart state, multi-criteria search, and validated Reactive Forms.",
+                        archBe: "Java + Spring Boot using @Transactional for order integrity, dynamic pagination with Spring Data JPA, and clean DTO mapping.",
+                        archDb: "Relational MySQL database with indexed columns, JPA entity relationships (@OneToMany, @ManyToOne), and concurrency safety.",
+                        responsibilities: [
+                            "Built a responsive Angular SPA with dynamic product filtering and seamless checkout workflows.",
+                            "Developed RESTful Spring Boot endpoints supporting server-side pagination, sorting, and atomic stock updates.",
+                            "Modeled relational tables and queries in MySQL ensuring strict referential integrity."
+                        ]
+                    }
+                },
+                {
+                    id: "c-data-structures",
+                    stack: ["Lenguaje C", "Punteros", "Memoria Dinámica", "Árboles & Listas", "Archivos Binarios"],
+                    es: {
+                        badge: "Fundamentos • UTN",
+                        title: "Estructuras de Datos & Gestión de Memoria en C",
+                        shortDesc: "Implementación desde cero de listas enlazadas, pilas, colas, árboles binarios de búsqueda (ABB) y persistencia en archivos binarios con administración manual de memoria.",
+                        problem: "Dominar el funcionamiento interno de la memoria, la complejidad algorítmica y el manejo de registros persistentes sin abstracciones de alto nivel.",
+                        archFe: "Interfaz de consola modular en C con menús interactivos, validación estricta de entradas y reportes tabulares.",
+                        archBe: "Algoritmos recursivos e iterativos sobre estructuras dinámicas (malloc/calloc/free) con encapsulamiento en librerías (.h / .c).",
+                        archDb: "Persistencia directa en archivos binarios (.dat) mediante punteros FILE, fseek y estructuras serializadas.",
+                        responsibilities: [
+                            "Implementación sin fugas de memoria (memory leaks) de listas dobles, pilas, colas y árboles binarios de búsqueda.",
+                            "Diseño modular separando cabeceras (.h) e implementaciones (.c) para reutilización limpia de código.",
+                            "Base teórica y práctica que fundamenta mi comprensión actual de referencias, rendimiento y estructuras en Java y TypeScript."
+                        ]
+                    },
+                    en: {
+                        badge: "Foundations • UTN",
+                        title: "Data Structures & Memory Management in C",
+                        shortDesc: "From-scratch implementation of linked lists, stacks, queues, binary search trees (BST), and binary file persistence with manual heap memory management.",
+                        problem: "Mastering low-level memory layout, algorithmic complexity, and persistent record handling without high-level runtime abstractions.",
+                        archFe: "Modular CLI interface in C with interactive menus, strict input validation, and formatted tabular reports.",
+                        archBe: "Recursive and iterative algorithms over dynamic structures (malloc/calloc/free) encapsulated into reusable (.h / .c) libraries.",
+                        archDb: "Direct persistence in binary files (.dat) using FILE pointers, random-access fseek operations, and serialized structs.",
+                        responsibilities: [
+                            "Engineered leak-free doubly linked lists, stacks, queues, and binary search trees.",
+                            "Structured clean modular libraries separating header interfaces (.h) from implementation files (.c).",
+                            "Core computer science foundation supporting my understanding of references, performance, and data modeling in Java and TypeScript."
+                        ]
+                    }
+                }
+            ];
+
+            // 3. STATE MANAGEMENT
+            let currentLang = 'es';
+            let activeProjectId = null;
+            let toastTimer = null;
+
+            function getSavedLanguage() {
+                try {
+                    const saved = localStorage.getItem('arian_portfolio_lang');
+                    return (saved === 'es' || saved === 'en') ? saved : 'es';
+                } catch (e) {
+                    return 'es';
+                }
+            }
+
+            function saveLanguage(lang) {
+                try {
+                    localStorage.setItem('arian_portfolio_lang', lang);
+                } catch (e) {
+                    // Ignore storage restrictions in private mode / iframes
+                }
+            }
+
+            // 4. RENDERING FUNCTIONS
+            function renderProjects() {
+                const grid = document.getElementById('projects-grid');
+                if (!grid) return;
+
+                const btnArchLabel = I18N[currentLang]["projects.btnArch"];
+                const btnGithubLabel = I18N[currentLang]["projects.btnGithub"];
+
+                grid.innerHTML = PROJECTS.map(function (project) {
+                    const content = project[currentLang];
+                    const tagsHtml = project.stack.map(function (tech) {
+                        return '<span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-800 text-[11px] font-mono text-sky-300">' + tech + '</span>';
+                    }).join('');
+
+                    return (
+                        '<article class="card-surface rounded-2xl p-6 flex flex-col justify-between">' +
+                            '<div class="space-y-4">' +
+                                '<div class="flex items-center justify-between gap-2">' +
+                                    '<span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold">' +
+                                        content.badge +
+                                    '</span>' +
+                                '</div>' +
+                                '<h3 class="text-lg font-bold text-white leading-snug">' + content.title + '</h3>' +
+                                '<p class="text-sm text-gray-300 leading-relaxed">' + content.shortDesc + '</p>' +
+                                '<div class="flex flex-wrap gap-1.5 pt-1">' + tagsHtml + '</div>' +
+                            '</div>' +
+                            '<div class="pt-6 mt-6 border-t border-gray-800 flex items-center justify-between gap-3">' +
+                                '<button type="button" data-project-id="' + project.id + '" class="btn-open-arch px-3.5 py-2 rounded-xl bg-sky-400/15 hover:bg-sky-400 text-sky-300 hover:text-obsidian border border-sky-400/30 text-xs font-bold transition-all cursor-pointer">' +
+                                    btnArchLabel +
+                                '</button>' +
+                                '<a href="https://github.com/arianfer" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-gray-400 hover:text-white inline-flex items-center gap-1 transition-colors">' +
+                                    '<span>' + btnGithubLabel + '</span>' +
+                                    '<span>↗</span>' +
+                                '</a>' +
+                            '</div>' +
+                        '</article>'
+                    );
+                }).join('');
+            }
+
+            function applyLanguage(lang) {
+                currentLang = (lang === 'en') ? 'en' : 'es';
+                saveLanguage(currentLang);
+                document.documentElement.lang = currentLang;
+
+                // Update Pill Switcher Styling
+                const btnEs = document.getElementById('btn-lang-es');
+                const btnEn = document.getElementById('btn-lang-en');
+                if (btnEs && btnEn) {
+                    if (currentLang === 'es') {
+                        btnEs.className = "px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-sky-400 text-obsidian shadow";
+                        btnEn.className = "px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer text-gray-400 hover:text-white";
+                    } else {
+                        btnEn.className = "px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-sky-400 text-obsidian shadow";
+                        btnEs.className = "px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer text-gray-400 hover:text-white";
+                    }
+                }
+
+                // Translate all static [data-i18n] nodes
+                const dict = I18N[currentLang];
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict && dict[key]) {
+                        el.innerHTML = dict[key];
+                    }
+                });
+
+                // Translate all [data-i18n-placeholder] inputs
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (dict && dict[key]) {
+                        el.setAttribute('placeholder', dict[key]);
+                    }
+                });
+
+                // Re-render dynamic project cards
+                renderProjects();
+
+                // If modal is currently open, refresh its content in the new language
+                if (activeProjectId) {
+                    populateModal(activeProjectId);
+                }
+            }
+
+            // 5. MODAL CONTROLS
+            function populateModal(projectId) {
+                const project = PROJECTS.find(function (p) { return p.id === projectId; });
+                if (!project) return;
+
+                const content = project[currentLang];
+                document.getElementById('modal-badge').textContent = content.badge;
+                document.getElementById('modal-title').textContent = content.title;
+                document.getElementById('modal-problem').textContent = content.problem;
+                document.getElementById('modal-arch-fe').textContent = content.archFe;
+                document.getElementById('modal-arch-be').textContent = content.archBe;
+                document.getElementById('modal-arch-db').textContent = content.archDb;
+
+                const respList = document.getElementById('modal-responsibilities');
+                respList.innerHTML = content.responsibilities.map(function (item) {
+                    return '<li class="leading-relaxed">' + item + '</li>';
+                }).join('');
+
+                const tagsWrap = document.getElementById('modal-tags');
+                tagsWrap.innerHTML = project.stack.map(function (tech) {
+                    return '<span class="px-2.5 py-1 rounded-md bg-gray-900 border border-gray-700 text-xs font-mono text-sky-300">' + tech + '</span>';
+                }).join('');
+            }
+
+            function openModal(projectId) {
+                const modal = document.getElementById('architecture-modal');
+                if (!modal) return;
+                activeProjectId = projectId;
+                populateModal(projectId);
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                const modal = document.getElementById('architecture-modal');
+                if (!modal) return;
+                activeProjectId = null;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            // 6. UTILITIES (Clipboard, Toast, CV Download)
+            function showToast(message) {
+                const toast = document.getElementById('toast-notification');
+                const toastText = document.getElementById('toast-text');
+                if (!toast || !toastText) return;
+
+                toastText.textContent = message;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 3200);
+            }
+
+            function copyToClipboard(text, successMsg) {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'absolute';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg);
+                } catch (err) {
+                    // Fallback ignored
+                }
+                document.body.removeChild(temp);
+            }
+
+            function downloadCvSummary() {
+                const isEs = currentLang === 'es';
+                const content = isEs
+                    ? [
+                        "ARIAN SHAFFER — FULL STACK DEVELOPER",
+                        "==========================================================",
+                        "GitHub: https://github.com/arianfer (@arianfer)",
+                        "Ubicacion: Mar del Plata, Buenos Aires, Argentina",
+                        "Educacion: Tecnicatura Universitaria en Programacion — UTN Mar del Plata (A 3 finales de recibirse)",
+                        "Liderazgo: Tech Lead / Lider de Tesis — Sistema Integral de Logistica de Camiones",
+                        "Idiomas: Espanol (Nativo) | Ingles (Fluido: Lectura, Escucha y Conversacion)",
+                        "",
+                        "STACK TECNOLOGICO:",
+                        "- Backend Core (Mayor afinidad): Java 17+, Spring Boot, Spring Data JPA / Hibernate, Spring Security / JWT, APIs REST, DTOs, MySQL",
+                        "- Frontend: Angular, TypeScript, JavaScript (ES6+), HTML5, CSS3, RxJS, Reactive Forms",
+                        "- Fundamentos & Herramientas: Lenguaje C (punteros, memoria dinamica, estructuras de datos), Git, GitHub, Postman, Metodologias Agiles",
+                        "",
+                        "PROYECTOS DESTACADOS:",
+                        "1. Sistema Integral de Logistica de Camiones (Tesis UTN - Lider Tecnico): Java, Spring Boot, Angular, TypeScript, MySQL, JWT.",
+                        "2. Gestion de Inventario & E-Commerce Full Stack: Angular, TypeScript, Java, Spring Boot, MySQL, HTML5/CSS3.",
+                        "3. Estructuras de Datos & Gestion de Memoria en C: Listas enlazadas, arboles binarios, punteros y archivos binarios."
+                    ].join("\n")
+                    : [
+                        "ARIAN SHAFFER — FULL STACK DEVELOPER",
+                        "==========================================================",
+                        "GitHub: https://github.com/arianfer (@arianfer)",
+                        "Location: Mar del Plata, Buenos Aires, Argentina",
+                        "Education: University Degree in Programming — UTN Mar del Plata (3 final exams left to graduate)",
+                        "Leadership: Tech Lead — Truck Logistics & Fleet Management Capstone Thesis",
+                        "Languages: Spanish (Native) | English (Fluent: Reading, Listening & Speaking)",
+                        "",
+                        "TECH STACK:",
+                        "- Backend Core (Highest comfort): Java 17+, Spring Boot, Spring Data JPA / Hibernate, Spring Security / JWT, REST APIs, DTOs, MySQL",
+                        "- Frontend: Angular, TypeScript, JavaScript (ES6+), HTML5, CSS3, RxJS, Reactive Forms",
+                        "- Foundations & Tools: C Language (pointers, dynamic memory, data structures), Git, GitHub, Postman, Agile Methodologies",
+                        "",
+                        "FEATURED PROJECTS:",
+                        "1. Truck Logistics & Fleet Management System (UTN Thesis - Tech Lead): Java, Spring Boot, Angular, TypeScript, MySQL, JWT.",
+                        "2. Full Stack Inventory & E-Commerce Platform: Angular, TypeScript, Java, Spring Boot, MySQL, HTML5/CSS3.",
+                        "3. Data Structures & Memory Management in C: Linked lists, binary search trees, pointers, and binary file persistence."
+                    ].join("\n");
+
+                try {
+                    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = isEs ? 'CV_Arian_Shaffer_FullStack.txt' : 'Resume_Arian_Shaffer_FullStack.txt';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    showToast(I18N[currentLang]["toast.downloadedCv"]);
+                } catch (e) {
+                    copyToClipboard(content, I18N[currentLang]["toast.copiedCode"]);
+                }
+            }
+
+            // 7. SAFE INITIALIZATION ON DOMContentLoaded
+            document.addEventListener('DOMContentLoaded', function () {
+                // Initialize language from localStorage or default 'es'
+                applyLanguage(getSavedLanguage());
+
+                // Language switcher buttons
+                const btnEs = document.getElementById('btn-lang-es');
+                const btnEn = document.getElementById('btn-lang-en');
+                const btnFooterLang = document.getElementById('btn-footer-lang');
+
+                if (btnEs) btnEs.addEventListener('click', function () { applyLanguage('es'); });
+                if (btnEn) btnEn.addEventListener('click', function () { applyLanguage('en'); });
+                if (btnFooterLang) {
+                    btnFooterLang.addEventListener('click', function () {
+                        applyLanguage(currentLang === 'es' ? 'en' : 'es');
+                    });
+                }
+
+                // Mobile menu toggle
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const iconOpen = document.getElementById('icon-menu-open');
+                const iconClose = document.getElementById('icon-menu-close');
+
+                function setMobileMenuState(isOpen) {
+                    if (!mobileMenu || !mobileBtn) return;
+                    mobileBtn.setAttribute('aria-expanded', String(isOpen));
+                    if (isOpen) {
+                        mobileMenu.classList.remove('hidden');
+                        if (iconOpen) iconOpen.classList.add('hidden');
+                        if (iconClose) iconClose.classList.remove('hidden');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        if (iconOpen) iconOpen.classList.remove('hidden');
+                        if (iconClose) iconClose.classList.add('hidden');
+                    }
+                }
+
+                if (mobileBtn && mobileMenu) {
+                    mobileBtn.addEventListener('click', function () {
+                        const currentlyHidden = mobileMenu.classList.contains('hidden');
+                        setMobileMenuState(currentlyHidden);
+                    });
+                }
+
+                document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        setMobileMenuState(false);
+                    });
+                });
+
+                // Download CV Summary button
+                const btnDownloadCv = document.getElementById('btn-download-cv');
+                if (btnDownloadCv) {
+                    btnDownloadCv.addEventListener('click', downloadCvSummary);
+                }
+
+                // Copy Code Snippet button
+                const btnCopyJson = document.getElementById('btn-copy-json');
+                if (btnCopyJson) {
+                    btnCopyJson.addEventListener('click', function () {
+                        const codeEl = document.getElementById('profile-code-block');
+                        if (codeEl) {
+                            copyToClipboard(codeEl.textContent, I18N[currentLang]["toast.copiedCode"]);
+                        }
+                    });
+                }
+
+                // Copy Email button
+                const btnCopyEmail = document.getElementById('btn-copy-email');
+                if (btnCopyEmail) {
+                    btnCopyEmail.addEventListener('click', function () {
+                        const emailEl = document.getElementById('contact-email-text');
+                        const email = emailEl ? emailEl.textContent.trim() : 'arian.shaffer.dev@gmail.com';
+                        copyToClipboard(email, I18N[currentLang]["toast.copiedEmail"]);
+                    });
+                }
+
+                // Event delegation for dynamically rendered "Ver Arquitectura / View Architecture" buttons
+                const projectsGrid = document.getElementById('projects-grid');
+                if (projectsGrid) {
+                    projectsGrid.addEventListener('click', function (event) {
+                        const btn = event.target.closest('.btn-open-arch');
+                        if (btn) {
+                            const projectId = btn.getAttribute('data-project-id');
+                            if (projectId) openModal(projectId);
+                        }
+                    });
+                }
+
+                // Modal close listeners (X button, Cancel button, Backdrop click, Escape key)
+                const modal = document.getElementById('architecture-modal');
+                const btnCloseModal = document.getElementById('btn-close-modal');
+                const btnModalCancel = document.getElementById('btn-modal-cancel');
+
+                if (btnCloseModal) btnCloseModal.addEventListener('click', closeModal);
+                if (btnModalCancel) btnModalCancel.addEventListener('click', closeModal);
+
+                if (modal) {
+                    modal.addEventListener('click', function (event) {
+                        if (event.target === modal) {
+                            closeModal();
+                        }
+                    });
+                }
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && activeProjectId) {
+                        closeModal();
+                    }
+                });
+
+                // Interactive Contact Form validation & feedback
+                const contactForm = document.getElementById('contact-form');
+                const formFeedback = document.getElementById('form-feedback');
+
+                if (contactForm && formFeedback) {
+                    contactForm.addEventListener('submit', function (event) {
+                        event.preventDefault();
+                        const nameVal = document.getElementById('input-name').value.trim();
+                        const emailVal = document.getElementById('input-email').value.trim();
+                        const msgVal = document.getElementById('input-message').value.trim();
+                        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+                        formFeedback.classList.remove('hidden', 'bg-rose-500/15', 'border', 'border-rose-500/30', 'text-rose-300', 'bg-emerald-500/15', 'border-emerald-500/30', 'text-emerald-300');
+
+                        if (!nameVal || !emailValid || !msgVal) {
+                            formFeedback.classList.add('bg-rose-500/15', 'border', 'border-rose-500/30', 'text-rose-300');
+                            formFeedback.textContent = I18N[currentLang]["contact.errorValidation"];
+                            return;
+                        }
+
+                        formFeedback.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300');
+                        formFeedback.textContent = I18N[currentLang]["contact.successMessage"];
+                        contactForm.reset();
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
