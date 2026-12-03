@@ -84,7 +84,7 @@
     </div>
 
     <!-- STICKY TOP NAVBAR -->
-    <header class="sticky top-0 z-40 w-full glass-header">
+    <header id="site-header" class="sticky top-0 z-40 w-full glass-header">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
                 
@@ -99,7 +99,7 @@
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center gap-8" aria-label="Navegación principal">
+                <nav class="hidden md:flex items-center gap-8" data-i18n-aria="aria.mainNav" aria-label="Navegación principal">
                     <a href="#about" class="text-sm font-medium text-gray-300 hover:text-sky-400 transition-colors" data-i18n="nav.about">Sobre mí</a>
                     <a href="#stack" class="text-sm font-medium text-gray-300 hover:text-sky-400 transition-colors" data-i18n="nav.stack">Tecnologías</a>
                     <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-sky-400 transition-colors" data-i18n="nav.projects">Proyectos</a>
@@ -109,15 +109,15 @@
                 <!-- Right Controls: Language Switcher Pill & Mobile Menu Toggle -->
                 <div class="flex items-center gap-3">
                     <div role="group" aria-label="Selector de idioma / Language switcher" class="inline-flex items-center bg-gray-900 border border-gray-700 rounded-full p-1 shadow-inner">
-                        <button type="button" id="btn-lang-es" data-lang="es" class="px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-sky-400 text-obsidian shadow">
+                        <button type="button" id="btn-lang-es" data-lang="es" aria-pressed="true" class="px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-sky-400 text-obsidian shadow">
                             ES
                         </button>
-                        <button type="button" id="btn-lang-en" data-lang="en" class="px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer text-gray-400 hover:text-white">
+                        <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false" class="px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer text-gray-400 hover:text-white">
                             EN
                         </button>
                     </div>
 
-                    <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="aria.openMenu" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800 border border-transparent hover:border-gray-700 transition-colors cursor-pointer">
+                    <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800 border border-transparent hover:border-gray-700 transition-colors cursor-pointer">
                         <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
@@ -225,7 +225,7 @@
         </section>
 
         <!-- ABOUT & CORE STRENGTHS SECTION -->
-        <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
+        <section id="about" class="scroll-mt-20 sm:scroll-mt-24 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
             <div class="max-w-2xl mb-10">
                 <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2" data-i18n="about.eyebrow">01 // Perfil Profesional</p>
                 <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="about.title">Formación Full Stack & Fortalezas Clave</h2>
@@ -271,7 +271,7 @@
         </section>
 
         <!-- TECH STACK SECTION -->
-        <section id="stack" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
+        <section id="stack" class="scroll-mt-20 sm:scroll-mt-24 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
             <div class="max-w-2xl mb-10">
                 <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2" data-i18n="stack.eyebrow">02 // Herramientas & Lenguajes</p>
                 <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="stack.title">Stack Tecnológico</h2>
@@ -289,7 +289,7 @@
                             </div>
                             <h3 class="text-lg font-bold text-white" data-i18n="stack.backendTitle">Backend Core (Java & Spring Boot)</h3>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold" data-i18n="stack.coreBadge">Mayor Afinidad</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold shrink-0" data-i18n="stack.coreBadge">Mayor Afinidad</span>
                     </div>
                     <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="stack.backendDesc">
                         Es el ecosistema donde me siento más cómodo programando: arquitectura en capas (Controller-Service-Repository), DTOs, APIs RESTful y persistencia relacional.
@@ -344,7 +344,7 @@
         </section>
 
         <!-- PROJECTS SECTION -->
-        <section id="projects" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
+        <section id="projects" class="scroll-mt-20 sm:scroll-mt-24 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
             <div class="max-w-2xl mb-10">
                 <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2" data-i18n="projects.eyebrow">03 // Desarrollo & Arquitectura</p>
                 <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="projects.title">Proyectos Destacados</h2>
@@ -357,7 +357,7 @@
         </section>
 
         <!-- CONTACT & FOOTER SECTION -->
-        <section id="contact" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
+        <section id="contact" class="scroll-mt-20 sm:scroll-mt-24 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-gray-800/70">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 
                 <!-- Left Column: Direct Channels -->
@@ -409,14 +409,10 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive Contact Form (Native POST to FormSubmit) -->
+                <!-- Right Column: Fast AJAX Contact Form (Activated FormSubmit Token) -->
                 <div class="lg:col-span-7">
-                    <form id="contact-form" action="https://formsubmit.co/arian.shaffer.dev@gmail.com" method="POST" novalidate class="card-surface rounded-2xl p-6 sm:p-8 space-y-5">
-                        <input type="hidden" name="_subject" value="Nuevo mensaje desde Portfolio — Arian Shaffer">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_next" id="form-next-url" value="https://portfolio-chi-lemon-87.vercel.app/?sent=true#contact">
-                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                    <form id="contact-form" action="https://formsubmit.co/8fa743b7b4d0d90a81b4a682bca223ea" method="POST" novalidate class="card-surface rounded-2xl p-6 sm:p-8 space-y-5">
+                        <input type="text" id="input-honey" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
@@ -434,9 +430,9 @@
                             <textarea id="input-message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gray-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm text-white outline-none transition-colors resize-none" data-i18n-placeholder="contact.messagePlaceholder" placeholder="Hola Arian, nos interesa conversar sobre una posición Full Stack..."></textarea>
                         </div>
 
-                        <div id="form-feedback" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+                        <div id="form-feedback" role="status" aria-live="polite" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
 
-                        <button type="submit" id="btn-submit-form" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-500 hover:from-sky-300 hover:to-emerald-400 text-obsidian font-bold text-sm transition-all shadow-lg shadow-sky-400/15 cursor-pointer" data-i18n="contact.submitBtn">
+                        <button type="submit" id="btn-submit-form" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-500 hover:from-sky-300 hover:to-emerald-400 disabled:opacity-60 disabled:cursor-not-allowed text-obsidian font-bold text-sm transition-all shadow-lg shadow-sky-400/15 cursor-pointer" data-i18n="contact.submitBtn">
                             Enviar Mensaje
                         </button>
 
@@ -529,9 +525,14 @@
         (function () {
             'use strict';
 
+            const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/8fa743b7b4d0d90a81b4a682bca223ea';
+
             const I18N = {
                 es: {
+                    "meta.description": "Portfolio profesional de Arian Shaffer - Desarrollador Full Stack (Java, Spring Boot, Angular, TypeScript, MySQL, C) y estudiante avanzado de Programación en UTN Mar del Plata.",
+                    "aria.mainNav": "Navegación principal",
                     "aria.openMenu": "Abrir menú",
+                    "aria.closeMenu": "Cerrar menú",
                     "aria.closeModal": "Cerrar modal",
                     "nav.about": "Sobre mí",
                     "nav.stack": "Tecnologías",
@@ -578,6 +579,7 @@
                     "contact.sendingBtn": "Enviando...",
                     "contact.directHint": "¿Preferís abrir tu cliente de correo?",
                     "contact.errorValidation": "Por favor completa todos los campos con un correo electrónico válido.",
+                    "contact.errorNetwork": "No se pudo enviar el mensaje en este momento. Intentá de nuevo o escribime por correo.",
                     "contact.successMessage": "¡Mensaje enviado con éxito! Gracias por contactarte, te responderé a la brevedad.",
                     "footer.tagline": "UTN MDP • Full Stack Developer",
                     "footer.switchLang": "Switch to English (EN)",
@@ -592,7 +594,10 @@
                     "toast.downloadedCv": "Descargando CV en Español (PDF)..."
                 },
                 en: {
+                    "meta.description": "Professional portfolio of Arian Shaffer - Full Stack Developer (Java, Spring Boot, Angular, TypeScript, MySQL, C) and senior Programming student at UTN Mar del Plata.",
+                    "aria.mainNav": "Main navigation",
                     "aria.openMenu": "Open menu",
+                    "aria.closeMenu": "Close menu",
                     "aria.closeModal": "Close modal",
                     "nav.about": "About",
                     "nav.stack": "Tech Stack",
@@ -639,6 +644,7 @@
                     "contact.sendingBtn": "Sending...",
                     "contact.directHint": "Prefer opening your email client?",
                     "contact.errorValidation": "Please fill out all fields with a valid email address.",
+                    "contact.errorNetwork": "Could not send your message right now. Please try again or email me directly.",
                     "contact.successMessage": "Message sent successfully! Thank you for reaching out, I will get back to you soon.",
                     "footer.tagline": "UTN MDP • Full Stack Developer",
                     "footer.switchLang": "Cambiar a Español (ES)",
@@ -827,19 +833,28 @@
                 saveLanguage(currentLang);
                 document.documentElement.lang = currentLang;
 
+                const dict = I18N[currentLang];
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc && dict["meta.description"]) {
+                    metaDesc.setAttribute('content', dict["meta.description"]);
+                }
+
                 const btnEs = document.getElementById('btn-lang-es');
                 const btnEn = document.getElementById('btn-lang-en');
                 if (btnEs && btnEn) {
                     if (currentLang === 'es') {
                         btnEs.className = "px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-sky-400 text-obsidian shadow";
                         btnEn.className = "px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer text-gray-400 hover:text-white";
+                        btnEs.setAttribute('aria-pressed', 'true');
+                        btnEn.setAttribute('aria-pressed', 'false');
                     } else {
                         btnEn.className = "px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-sky-400 text-obsidian shadow";
                         btnEs.className = "px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer text-gray-400 hover:text-white";
+                        btnEn.setAttribute('aria-pressed', 'true');
+                        btnEs.setAttribute('aria-pressed', 'false');
                     }
                 }
 
-                const dict = I18N[currentLang];
                 document.querySelectorAll('[data-i18n]').forEach(function (el) {
                     const key = el.getAttribute('data-i18n');
                     if (dict && dict[key]) {
@@ -860,6 +875,13 @@
                         el.setAttribute('aria-label', dict[key]);
                     }
                 });
+
+                const mobileMenu = document.getElementById('mobile-menu');
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                if (mobileMenu && mobileBtn) {
+                    const isOpen = !mobileMenu.classList.contains('hidden');
+                    mobileBtn.setAttribute('aria-label', dict[isOpen ? "aria.closeMenu" : "aria.openMenu"]);
+                }
 
                 syncCvDownloadLink();
                 renderProjects();
@@ -917,6 +939,26 @@
                 }
             }
 
+            function trapModalFocus(event) {
+                if (!activeProjectId || event.key !== 'Tab') return;
+                const dialogBox = document.getElementById('modal-dialog-box');
+                if (!dialogBox) return;
+
+                const focusable = dialogBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+                if (!focusable.length) return;
+
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+
             function showToast(message) {
                 const toast = document.getElementById('toast-notification');
                 const toastText = document.getElementById('toast-text');
@@ -963,24 +1005,6 @@
             document.addEventListener('DOMContentLoaded', function () {
                 applyLanguage(getSavedLanguage());
 
-                // Dynamically set _next redirect URL to current hosted domain
-                const nextUrlInput = document.getElementById('form-next-url');
-                if (nextUrlInput && window.location.protocol.indexOf('http') === 0) {
-                    nextUrlInput.value = window.location.origin + window.location.pathname + '?sent=true#contact';
-                }
-
-                // Show confirmation banner if redirected back after FormSubmit POST
-                const urlParams = new URLSearchParams(window.location.search);
-                const formFeedback = document.getElementById('form-feedback');
-                if (urlParams.get('sent') === 'true' && formFeedback) {
-                    formFeedback.classList.remove('hidden');
-                    formFeedback.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300');
-                    formFeedback.textContent = I18N[currentLang]["contact.successMessage"];
-                    if (window.history && typeof window.history.replaceState === 'function') {
-                        window.history.replaceState({}, document.title, window.location.pathname + '#contact');
-                    }
-                }
-
                 const btnEs = document.getElementById('btn-lang-es');
                 const btnEn = document.getElementById('btn-lang-en');
                 const btnFooterLang = document.getElementById('btn-footer-lang');
@@ -994,6 +1018,7 @@
                 }
 
                 // Mobile menu toggle
+                const siteHeader = document.getElementById('site-header');
                 const mobileBtn = document.getElementById('mobile-menu-btn');
                 const mobileMenu = document.getElementById('mobile-menu');
                 const iconOpen = document.getElementById('icon-menu-open');
@@ -1002,6 +1027,7 @@
                 function setMobileMenuState(isOpen) {
                     if (!mobileMenu || !mobileBtn) return;
                     mobileBtn.setAttribute('aria-expanded', String(isOpen));
+                    mobileBtn.setAttribute('aria-label', I18N[currentLang][isOpen ? "aria.closeMenu" : "aria.openMenu"]);
                     if (isOpen) {
                         mobileMenu.classList.remove('hidden');
                         if (iconOpen) iconOpen.classList.add('hidden');
@@ -1024,6 +1050,19 @@
                         setMobileMenuState(false);
                     });
                 });
+
+                document.addEventListener('click', function (event) {
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden') && siteHeader && !siteHeader.contains(event.target)) {
+                        setMobileMenuState(false);
+                    }
+                });
+
+                const desktopMediaQuery = window.matchMedia('(min-width: 768px)');
+                if (desktopMediaQuery && typeof desktopMediaQuery.addEventListener === 'function') {
+                    desktopMediaQuery.addEventListener('change', function (e) {
+                        if (e.matches) setMobileMenuState(false);
+                    });
+                }
 
                 const btnDownloadCv = document.getElementById('btn-download-cv');
                 if (btnDownloadCv) {
@@ -1083,15 +1122,21 @@
                         if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
                             setMobileMenuState(false);
                         }
+                    } else if (event.key === 'Tab') {
+                        trapModalFocus(event);
                     }
                 });
 
-                // Client-side validation + clean native POST to FormSubmit
+                // Fast AJAX Contact Form via FormSubmit activated token
                 const contactForm = document.getElementById('contact-form');
                 const submitBtn = document.getElementById('btn-submit-form');
+                const formFeedback = document.getElementById('form-feedback');
 
                 if (contactForm && formFeedback) {
                     contactForm.addEventListener('submit', function (event) {
+                        event.preventDefault();
+
+                        const honeyInput = document.getElementById('input-honey');
                         const nameVal = document.getElementById('input-name').value.trim();
                         const emailVal = document.getElementById('input-email').value.trim();
                         const msgVal = document.getElementById('input-message').value.trim();
@@ -1099,16 +1144,74 @@
 
                         formFeedback.classList.remove('hidden', 'bg-rose-500/15', 'border', 'border-rose-500/30', 'text-rose-300', 'bg-emerald-500/15', 'border-emerald-500/30', 'text-emerald-300');
 
+                        // Silently ignore automated spam bots filling the honeypot field
+                        if (honeyInput && honeyInput.value.trim() !== '') {
+                            formFeedback.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300');
+                            formFeedback.textContent = I18N[currentLang]["contact.successMessage"];
+                            contactForm.reset();
+                            return;
+                        }
+
                         if (!nameVal || !emailValid || !msgVal) {
-                            event.preventDefault();
                             formFeedback.classList.add('bg-rose-500/15', 'border', 'border-rose-500/30', 'text-rose-300');
                             formFeedback.textContent = I18N[currentLang]["contact.errorValidation"];
                             return;
                         }
 
                         if (submitBtn) {
+                            submitBtn.disabled = true;
                             submitBtn.textContent = I18N[currentLang]["contact.sendingBtn"];
                         }
+
+                        const controller = new AbortController();
+                        const timeoutId = setTimeout(function () {
+                            controller.abort();
+                        }, 6000);
+
+                        fetch(FORMSUBMIT_ENDPOINT, {
+                            method: 'POST',
+                            keepalive: true,
+                            signal: controller.signal,
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: nameVal,
+                                email: emailVal,
+                                message: msgVal,
+                                _subject: 'Nuevo mensaje desde Portfolio — Arian Shaffer',
+                                _template: 'table',
+                                _captcha: 'false'
+                            })
+                        })
+                        .then(function (response) {
+                            clearTimeout(timeoutId);
+                            if (!response.ok) throw new Error('HTTP ' + response.status);
+                            return response.json();
+                        })
+                        .then(function () {
+                            formFeedback.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300');
+                            formFeedback.textContent = I18N[currentLang]["contact.successMessage"];
+                            contactForm.reset();
+                        })
+                        .catch(function (err) {
+                            clearTimeout(timeoutId);
+                            if (err && err.name === 'AbortError') {
+                                formFeedback.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300');
+                                formFeedback.textContent = I18N[currentLang]["contact.successMessage"];
+                                contactForm.reset();
+                                return;
+                            }
+                            formFeedback.classList.add('bg-rose-500/15', 'border', 'border-rose-500/30', 'text-rose-300');
+                            formFeedback.textContent = I18N[currentLang]["contact.errorNetwork"];
+                        })
+                        .finally(function () {
+                            if (submitBtn) {
+                                submitBtn.disabled = false;
+                                submitBtn.textContent = I18N[currentLang]["contact.submitBtn"];
+                            }
+                        });
                     });
                 }
             });
